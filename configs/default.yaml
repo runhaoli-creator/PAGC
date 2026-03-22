@@ -1,0 +1,67 @@
+# Default configuration for PAGC
+# Partner-Adaptive Grounded Communication
+
+# Environment
+env:
+  name: mpe_spread
+  n_envs: 8
+  kwargs:
+    n_agents: 3
+    max_steps: 25
+    obs_radius: null  # null = full obs, set to float for partial
+
+# Communication
+comm:
+  vocab_size: 64
+  max_tokens: 8
+  latent_dim: 32
+  target_comm_rate: 0.5
+
+# Agent architecture
+agent:
+  obs_embed_dim: 128
+  msg_embed_dim: 64
+  teammate_embed_dim: 32
+  hidden_dim: 128
+  rnn_type: feedforward
+  share_params: true
+
+# Training
+train:
+  total_timesteps: 1_000_000
+  lr: 3.0e-4
+  rollout_length: 128
+  n_epochs: 4
+  batch_size: 256
+  gamma: 0.99
+  gae_lambda: 0.95
+  max_grad_norm: 0.5
+  clip_eps: 0.2
+  value_loss_coef: 0.5
+  entropy_coef: 0.05
+  entropy_coef_end: 0.01
+  log_interval: 10
+  save_interval: 50
+
+# PAGC objective weights
+objective:
+  alpha: 1.0      # grounding loss weight
+  beta: 0.5       # utility loss weight
+  gamma: 0.1      # budget loss weight
+
+# Language grounding
+language:
+  sentence_model: all-MiniLM-L6-v2
+
+# Teammate encoder
+teammate:
+  window_size: 10
+
+# Evaluation
+eval:
+  n_episodes: 100
+
+# Experiment
+seed: 0
+gpu_id: 0
+output_dir: outputs/pagc

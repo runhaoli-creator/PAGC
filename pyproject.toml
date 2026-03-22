@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pagc"
+version = "1.0.0"
+description = "Partner-Adaptive Grounded Communication: A CTDE MARL system with grounded language communication"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "PAGC Team"}]
+
+dependencies = [
+    "torch>=2.0",
+    "gymnasium>=0.28",
+    "pettingzoo[mpe]>=1.24",
+    "lbforaging>=2.0",
+    "overcooked-ai>=1.1",
+    "sentence-transformers>=2.2",
+    "transformers>=4.30",
+    "numpy>=1.24",
+    "tqdm>=4.65",
+    "einops>=0.6",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0", "black", "isort", "flake8"]
+
+[project.scripts]
+pagc-train = "pagc.training.train:main"
+pagc-eval = "pagc.evaluation.evaluate:main"
+
+[tool.setuptools.packages.find]
+include = ["pagc*"]

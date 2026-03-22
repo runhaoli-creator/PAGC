@@ -1,0 +1,19 @@
+# Overcooked-AI configuration
+# Overrides default.yaml
+
+env:
+  name: overcooked
+  n_envs: 4
+  kwargs:
+    layout_name: cramped_room
+    max_steps: 400
+
+agent:
+  hidden_dim: 256
+
+train:
+  total_timesteps: 5_000_000
+  rollout_length: 256
+  lr: 5.0e-4
+
+output_dir: outputs/overcooked

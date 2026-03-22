@@ -1,0 +1,19 @@
+# Level-Based Foraging configuration
+# Overrides default.yaml
+
+env:
+  name: lbf
+  kwargs:
+    n_agents: 2
+    n_food: 2
+    grid_size: 8
+    max_level: 2
+    max_steps: 50
+    sight: 8
+    force_coop: true
+
+train:
+  total_timesteps: 1_000_000
+  rollout_length: 64
+
+output_dir: outputs/lbf

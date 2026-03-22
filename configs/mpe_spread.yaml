@@ -1,0 +1,14 @@
+# MPE Simple Spread configuration
+# Overrides default.yaml
+
+env:
+  name: mpe_spread
+  kwargs:
+    n_agents: 3
+    max_steps: 25
+    obs_radius: null
+
+train:
+  total_timesteps: 2_000_000
+
+output_dir: outputs/mpe_spread
